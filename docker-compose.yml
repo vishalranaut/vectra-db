@@ -1,0 +1,9 @@
+services:
+  vectra-db:
+    build: .
+    volumes:
+      - vectra_data:/data
+    command: ["demo", "--data-dir", "/data"]
+
+volumes:
+  vectra_data:

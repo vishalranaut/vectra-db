@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vectra-db"
+version = "0.1.0"
+description = "Embeddable hybrid vector + BM25 search engine featuring a from-scratch HNSW index and WAL persistence."
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+vectra-db = "vectra_db.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
