@@ -133,6 +133,10 @@ class VectraDB:
     ) -> list[SearchHit]:
         """Fuse HNSW dense rankings and BM25 lexical rankings using Reciprocal Rank Fusion."""
         allowed = self._filter_ids(where)
+        if k <= 0:
+            return []
+        if rrf_k < 0:
+            raise ValueError("rrf_k must be nonnegative")
         fetch_k = max(k * 3, 20)
         vec_hits = self._hnsw.search(query_vector, k=fetch_k, allowed_ids=allowed)
         lex_hits = self._bm25.search(query_text, k=fetch_k, allowed_ids=allowed)
